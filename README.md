@@ -13,16 +13,17 @@ and iteratively improve mask placement against manual expert tracings. It is
 research-pipeline code, built to run reproducibly across a large cohort rather
 than as a general-purpose toolbox.
 
-<!-- SCREENSHOT 1 -->
-<!-- Take this in Freeview:
-     Open a subject's TSE image as the background volume.
-     Load the SN group mask as an overlay (any bright color works — red or orange reads well).
-     Navigate to an axial slice in the midbrain where the bilateral neuromelanin
-     signal is clearly visible as two bright spots. The mask should be sitting
-     on top of that signal.
-     Screenshot the Freeview window with the slice and overlay visible. -->
-![SN mask on neuromelanin TSE](docs/img/sn_mask_on_tse.png)
-*SN group mask overlaid on a neuromelanin-sensitive TSE image. The bright signal in the midbrain reflects iron-melanin accumulation in dopaminergic neurons.*
+## Alignment examples
+
+| Before correction | After correction |
+|---|---|
+| ![SN group mask and manual tracing before correction](docs/img/sn_before_correction.png) | ![SN group mask and manual tracing after correction](docs/img/sn_after_correction.png) |
+
+*SN group mask compared with the manual tracing before and after correction.*
+
+![SN localization error and manually identified tissue recovered before and after correction](docs/img/sn_alignment_statistics.png)
+
+*Localization error decreases from 3.53 mm to 0.84 mm; manually identified tissue recovered increases from 68.2% to 89.7%.*
 
 ---
 
@@ -34,19 +35,6 @@ geometry, neuromelanin content, and age-related signal change. Getting a
 group-level atlas mask to land accurately in each subject's native image space
 — without a manual tracing for every single person — is the central challenge
 this code addresses.
-
-<!-- SCREENSHOT 2 -->
-<!-- Take this in Freeview:
-     Open the same TSE image.
-     Load two overlays: (1) the KW manual tracing in one color (e.g. green),
-     and (2) the group mask in another color (e.g. red).
-     Find a subject and slice where there is a visible offset between the two —
-     the manual tracing and the group mask are not perfectly overlapping.
-     This is the "before improvement" picture. It does not need to look bad,
-     just realistic. A small offset is normal and expected.
-     Screenshot the Freeview window showing both overlays. -->
-![KW tracing vs group mask](docs/img/kw_vs_groupmask.png)
-*Manual KW tracing (green) vs. group mask (red) on the same subject. Reducing this offset is the goal of the alignment pipeline.*
 
 ---
 
@@ -136,15 +124,6 @@ intensity ratios, CNR, and occupancy metrics for the SN, control regions, and
 brainstem. Outputs are per-subject rows that merge into a cohort-level table
 for statistical analysis.
 
-<!-- SCREENSHOT 3 -->
-<!-- Open a terminal and run check_sn_alignment_metrics.py on a small subset,
-     or just open the output TSV in a spreadsheet or display the first ~10 rows
-     in the terminal with `column -t`. The columns to show are: subject ID,
-     Dice, delta_x_mm, delta_y_mm, delta_z_mm, delta_mag_mm.
-     Screenshot the terminal or spreadsheet view with those columns visible. -->
-![Alignment scoring output](docs/img/alignment_scores.png)
-*Per-subject alignment scores: Dice overlap and centroid distance in mm relative to manual KW tracings.*
-
 ### Stage 4 — Alignment scoring and rescue *(active development)*
 
 For subjects where manual KW tracings are available,
@@ -177,15 +156,6 @@ using an anchor-geometry offset model trained on the KW-known cohort.
 Once the masks and metrics are staged, `Thunderbolts_v*.Rmd` runs mixed-effects
 models of neuromelanin signal against age, cardiovascular, and autonomic
 variables.
-
-<!-- SCREENSHOT 4 -->
-<!-- Open a rendered Thunderbolts HTML report (any version, e.g.
-     Scripts/SN_ASR_DRAFT_analysis.html) in a browser.
-     Screenshot the first meaningful plot or table — a regression output,
-     a CNR-by-group comparison, or an age curve.
-     This shows what the pipeline outputs look like once they feed analysis. -->
-![Downstream analysis output](docs/img/thunderbolts_output.png)
-*Example downstream output: neuromelanin CNR across the cohort entering mixed-effects analysis.*
 
 ---
 

@@ -77,25 +77,23 @@ atlases in MNI152_2009 space (e.g., Pauli et al. 2018).
 
 ---
 
-## Running the Pipeline
+## Representative Pipeline Entry Points
 
-Full cohort runs use SLURM. The core sequence is:
+These scripts are included in this public bundle:
 
-```bash
-# Rebuild any missing warp prerequisites
-sbatch Scripts/supervillan_wallet.sh
+- **Mask generation:** [build_black_ant_masks_v7.sh](ogrady_black_ant_refresh/scripts/build_black_ant_masks_v7.sh)
+- **Metric extraction:** [run_irredeemable_black_ant.sh](ogrady_black_ant_refresh/scripts/run_irredeemable_black_ant.sh), which launches [irredeemable_black_ant_V1.m](ogrady_black_ant_refresh/scripts/irredeemable_black_ant_V1.m)
+- **Alignment scoring:** [check_sn_alignment_metrics.py](pym_sn_kw_alignment/scripts/check_sn_alignment_metrics.py)
+- **Correction and rescue:** [run_raw_kw_correction_loop.sh](pym_sn_kw_alignment/scripts/run_raw_kw_correction_loop.sh)
 
-# Generate subject-space SN masks
-sbatch Scripts/build_black_ant_masks_v13.sh
+These are representative entry points into the study workflow. The batch
+wrappers retain internal `Scripts/` references and require path configuration,
+study inputs, and the relevant MATLAB, imaging-tool, and SLURM dependencies.
+They are not a ready-to-run sequence for a fresh checkout.
 
-# Extract neuromelanin metrics
-sbatch Scripts/run_irredeemable_black_ant_V13.sh
-
-# Render downstream analysis report
-Rscript -e "rmarkdown::render('Scripts/Thunderbolts_v6.Rmd')"
-```
-
-For alignment scoring and rescue, see `pym_sn_kw_alignment/README.md`.
+See the [mask and metric workflow guide](ogrady_black_ant_refresh/README.md)
+and [alignment workflow guide](pym_sn_kw_alignment/README.md) for each stage's
+role and dependencies.
 
 ---
 

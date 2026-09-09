@@ -157,6 +157,23 @@ Once the masks and metrics are staged, `Thunderbolts_v*.Rmd` runs mixed-effects
 models of neuromelanin signal against age, cardiovascular, and autonomic
 variables.
 
+### Example study results
+
+![Whole-SN contrast-to-noise ratio in control and Parkinson's disease groups](docs/img/sn_whole_nucleus_results.png)
+
+*Whole-SN contrast-to-noise ratio (CNR) by group. The analysis shown reports
+lower CNR in the Parkinson's disease (PD) group after adjustment for age, sex,
+and education.*
+
+![Nigrosome N1 and N2 contrast-to-noise ratios in control and Parkinson's disease groups](docs/img/sn_nigrosome_results.png)
+
+*Nigrosome N1 and N2 CNR by group. Both comparisons are reported as significant
+after adjustment in the analysis shown.*
+
+These figures illustrate downstream study analyses. The clinical source data
+and the exact analysis inputs used for these figures are not included in this
+public script bundle.
+
 ---
 
 ## Scientific Context
